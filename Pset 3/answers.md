@@ -495,6 +495,219 @@ The part $Cov_t(r_w,xr_j)$ is CAMP component measures aggregate market risk. $N_
 
 ## Question 3
 
+###
+
+###
+
+###
+
+###
+
+I like everything in log term, so I didn't follow the notation in slides.
+
+Let $\log \frac{V_t}{W_t} =: vw_t$, $\log \frac{C_t}{W_t} =: cw_t$, $\log R_{w,t+1} = r_{w,t+1}$; we have the budget constraint:
+$$
+\log \frac{W_{t+1}}{W_t} = \log (1-e^{cw_t}) + r_{w,t+1}
+$$
+
+The maximization problem becomes:
+$$
+\begin{aligned}
+vw_t = \max_{cw_t, \bar \omega_t} ~ \frac{1}{1-\frac{1}{\psi}} \log \Big[ & (1-\delta) \exp \{ (1-\frac{1}{\psi}) cw_t \} \\
+& + \delta ~ \mathbb{E}_t \left[ \exp \{ (1-\gamma) vw_{t+1} + (1-\gamma) \log (1-e^{cw_t}) + (1-\gamma) r_{w,t+1} \} \right]^{\frac{1-\frac{1}{\psi}}{1-\gamma}} \Big]
+\end{aligned}
+$$
+
+FOC w.r.t. $cw_t$
+$$
+\begin{aligned}
+0 = ~& (1-\delta)(1-\frac{1}{\psi}) \exp \{ (1-\frac{1}{\psi}) cw_t \} + \delta (1-\frac{1}{\psi}) \frac{1}{1-\gamma} ~ \mathbb{E}_t [ \exp \{ ... \} ]^{\frac{\gamma-\frac{1}{\psi}}{1-\gamma}} \\
+& \cdot \mathbb{E}_t \left[ \exp \{ ... \} \left[ (1-\gamma) \frac{-e^{cw_t}}{1-e^{cw_t}} + (1-\gamma) \frac{\partial vw_{t+1}}{\partial cw_t} \right] \right]
+\end{aligned}
+$$
+
+Rewrite it clearly
+$$
+\begin{aligned}
+0 = ~& (1-\delta) \cdot \exp \{ (1-\frac{1}{\psi}) cw_t \} \\
+& + \delta \frac{1}{1-\gamma} \cdot \mathbb{E}_t \left[ \exp \{ (1-\gamma) vw_{t+1} + (1-\gamma) \log (1-e^{cw_t}) + (1-\gamma) r_{w,t+1} \} \right]^{\frac{1-\frac{1}{\psi}}{1-\gamma} - 1} \\
+& ~~~~ \cdot \mathbb{E}_t \Big[ \exp \{ (1-\gamma) vw_{t+1} + (1-\gamma) \log (1-e^{cw_t}) + (1-\gamma) r_{w,t+1} \} \\
+& ~~~~~~~~ \left[ (1-\gamma) \frac{-e^{cw_t}}{1-e^{cw_t}} + (1-\gamma) \cdot \frac{\partial vw_{t+1}}{\partial cw_{t+1}} \cdot \frac{\partial cw_{t+1}}{\partial cw_t} \right] \Big]
+\end{aligned}
+$$
+
+At optimal $cw_t$, $\bar \omega_t$, we have
+$$
+\begin{aligned}
+& \exp \{ (1-\frac{1}{\psi}) vw_t \} - (1-\delta) \exp \{ (1-\frac{1}{\psi}) cw_t \} \\
+& = \delta \cdot \mathbb{E}_t \left[ \exp \{ (1-\gamma) vw_{t+1} + (1-\gamma) \log (1-e^{cw_t}) + (1-\gamma) r_{w,t+1} \} \right]^{\frac{1-\frac{1}{\psi}}{1-\gamma}}.
+\end{aligned}
+$$
+
+Observe two equations, we have
+$$
+0 = (1-\delta) \exp \{ (1-\frac{1}{\psi}) \cdot cw_t \} + \left[ \exp \{ (1-\frac{1}{\psi}) vw_t \} - (1-\delta) \exp \{ (1-\frac{1}{\psi}) cw_t \} \right] \frac{- \exp \{ cw_t \}}{1 - \exp \{ cw_t \}}.
+$$
+
+$$
+(1-\delta) \exp \{ (1-\frac{1}{\psi}) \cdot cw_t \} = \exp \{ (1-\frac{1}{\psi}) vw_t + cw_t \}.
+$$
+
+$$
+\log (1-\delta) - \frac{1}{\psi} cw_t = (1-\frac{1}{\psi}) vw_t.
+$$
+
+$$
+\therefore ~~ cw_t = \psi \cdot \log (1-\delta) + (1-\psi) \cdot vw_t.
+$$
+
+$$
+cw_t + \psi vw_t = vw_t + \psi \log (1-\delta)
+$$
+
+FOC w.r.t. $C_t$ is
+$$
+\begin{aligned}
+& (1-\delta) \exp \{ (1-\frac{1}{\psi}) cw_t \} \\
+& = \delta ~ \mathbb{E}_t \left[ \exp \{ (1-\gamma) vw_{t+1} + (1-\gamma) \log (1-e^{cw_t}) + (1-\gamma) r_{w,t+1} \} \right]^{\frac{\gamma-\frac{1}{\psi}}{1-\gamma}} \\
+& ~~~~ \cdot \mathbb{E}_t \left[ \exp \{ (1-\gamma) vw_{t+1} + (1-\gamma) \log (1-e^{cw_t}) + (1-\gamma) r_{w,t+1} \} \cdot \frac{e^{cw_t}}{1-e^{cw_t}} \right]
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+& \exp \{ (1-\gamma) vw_{t+1} + (1-\gamma) \log (1-e^{cw_t}) + (1-\gamma) r_{w,t+1} \} \\
+& = \exp \{ (1-\gamma) \log \frac{V_{t+1}}{W_t} \} = \exp \{ (1-\gamma) \log \left( \frac{V_{t+1}}{C_{t+1}} \cdot \frac{C_{t+1}}{C_t} \cdot \frac{C_t}{W_t} \right) \} \\
+& = \exp \{ (1-\gamma) vc_{t+1} + (1-\gamma) \Delta c_{t+1} + (1-\gamma) \cdot cw_t \}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\therefore ~~ 1 = ~& \frac{\delta}{1-\delta} \cdot \mathbb{E}_t \left[ \exp \{ (1-\gamma) vc_{t+1} + (1-\gamma) \Delta c_{t+1} + (1-\gamma) \cdot cw_t \} \right]^{\frac{\gamma-\frac{1}{\psi}}{1-\gamma}} \\
+& \cdot \mathbb{E}_t \left[ \exp \{ (1-\gamma) vw_{t+1} \} \cdot R_{w,t+1}^{1-\gamma} \cdot (1-e^{cw_t})^{1-\gamma} \cdot \frac{\exp \{ cw_t - (1-\frac{1}{\psi}) cw_t \}}{1-e^{cw_t}} \right]
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+1 = ~& \frac{\delta}{1-\delta} \mathbb{E}_t \left[ \exp \{ (1-\gamma) vc_{t+1} + (1-\gamma) \Delta c_{t+1} + (1-\gamma) cw_t \} \right]^{\frac{\gamma-\frac{1}{\psi}}{1-\gamma}} \\
+& \cdot \mathbb{E}_t \left[ \exp \{ (1-\gamma) vw_{t+1} + \frac{1}{\psi} cw_t - \gamma \log (1-e^{cw_t}) \} R_{w,t+1}^{1-\gamma} \right]
+\end{aligned}
+$$
+
+the last term is equal to
+$$
+\begin{aligned}
+& \mathbb{E}_t \left[ \exp \{ vw_{t+1} + \frac{1}{\psi} cw_t - \gamma [ vw_{t+1} + \log (1-e^{cw_t}) + r_{w,t+1} ] \} \cdot R_{w,t+1} \right] \\
+& = \mathbb{E}_t \left[ \exp \{ vw_{t+1} + \frac{1}{\psi} cw_t - \gamma \cdot cw_t - \gamma vc_{t+1} - \gamma \Delta c_{t+1} \} R_{w,t+1} \right]
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+vw_{t+1} & = \log \frac{V_{t+1}}{W_{t+1}} = \log \frac{V_{t+1}}{C_{t+1}} \cdot \frac{C_{t+1}}{W_{t+1}} = vc_{t+1} + cw_{t+1} \\
+vw_{t+1} & = \frac{1}{\psi} ( \psi ~ vw_{t+1} ) = \psi \left[ \frac{1}{\psi} cw_{t+1} + vw_{t+1} - \log (1-\delta) \right] \\
+\therefore ~~ vw_{t+1} + \frac{1}{\psi} cw_{t+1} & = \frac{1}{\psi} vw_{t+1} + \log (1-\delta). \\
+vw_{t+1} & = \frac{1}{\psi} vw_{t+1} + \log (1-\delta) - \frac{1}{\psi} cw_{t+1} = \frac{1}{\psi} vc_{t+1} + \log (1-\delta)
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+& = \mathbb{E}_t \left[ \exp \{ \frac{1}{\psi} vc_{t+1} + \log (1-\delta) + (\frac{1}{\psi} - \gamma) cw_t - \gamma \cdot vc_{t+1} - \gamma \cdot \Delta c_{t+1} \} R_{w,t+1} \right] \\
+& = \mathbb{E}_t \Big[ \exp \{ \log (1-\delta) + (\frac{1}{\psi} - \gamma) [ \psi \log (1-\delta) + (1-\psi) vw_t ] \} \\
+& ~~~~~~~~ \cdot \exp \{ -(\gamma - \frac{1}{\psi}) vc_{t+1} - \gamma \cdot \Delta c_{t+1} \} R_{w,t+1} \Big].
+\end{aligned}
+$$
+
+$$
+\therefore ~~ m_{t+1} = a_t^{(vc)} - \gamma \cdot \Delta c_{t+1} - (\gamma - \frac{1}{\psi}) \cdot vc_{t+1}
+$$
+
+FOC w.r.t. $\bar \omega_t$, I get
+$$
+\begin{aligned}
+& \delta ~ \mathbb{E}_t [ \exp \{ ... \} ]^{\frac{1-\frac{1}{\psi}}{1-\gamma} - 1} \\
+& \cdot \mathbb{E}_t \left[ \exp \{ (1-\gamma) vw_{t+1} + (1-\gamma) \log (1-e^{cw_t}) + (1-\gamma) r_{w,t+1} \} \cdot \frac{xR_{t+1}}{R_{o,t+1} + \bar \omega_t' xR_{t+1}} \right] = 0.
+\end{aligned}
+$$
+
+$$
+\mathbb{E}_t [ \exp \{ m_t \} \cdot xR_{t+1} ] = 0
+$$
+
+The Epstein-Zin introduces $(\gamma - \frac{1}{\psi}) \mathbb{Cov}_t(vc, xr_e)$ to the risk premium. The changes in the expectation of consumption growth $N_{\Delta c,t}$ is counter-cyclical, which means it has positive covariance with risk premium, thus increase the risk premium.
+
+###
+
+$$
+V_t = \max_{C_t, \bar \omega_t} ~ \left( \frac{C_t - H_t}{C_t} \right)^{1-\gamma} \cdot \frac{C_t^{1-\gamma}}{1-\gamma} + \delta \cdot \mathbb{E}_t [ V_{t+1} ]
+$$
+
+FOC w.r.t. $C_t$:
+$$
+\begin{aligned}
+& C_t^{-\gamma} \cdot S_t^{1-\gamma} + C_t^{-\gamma} \cdot ( S_t^{-\gamma} - S_t^{1-\gamma} ) + \delta \mathbb{E}_t \left[ \frac{\partial V_{t+1}}{\partial W_{t+1}} \cdot \frac{\partial W_{t+1}}{\partial C_t} \right] = 0, \\
+& C_t^{-\gamma} \cdot S_t^{-\gamma} + \delta \mathbb{E}_t \left[ \frac{\partial V_{t+1}}{\partial W_{t+1}} \cdot ( - R_{w,t+1} ) \right] = 0.
+\end{aligned}
+$$
+where
+$$
+\frac{\partial S_t}{\partial C_t} = \frac{\partial}{\partial C_t} \left( 1 - \frac{H_t}{C_t} \right) = \frac{H_t}{C_t^2} = \frac{1}{C_t} \cdot (1 - S_t), ~~~~ \frac{\partial S_t^{1-\gamma}}{\partial C_t} = (1-\gamma) S_t^{-\gamma} \cdot \frac{1}{C_t} (1 - S_t)
+$$
+
+By Envelope Theorem: at the optimal consumption
+$$
+\begin{aligned}
+\frac{\partial V_t}{\partial W_t} = ~& \frac{\partial C_t}{\partial W_t} \cdot C_t^{-\gamma} \cdot S_t^{-\gamma} + \frac{\partial C_t}{\partial W_t} \cdot \delta \mathbb{E}_t \left[ \frac{\partial V_{t+1}}{\partial W_{t+1}} \cdot \frac{\partial W_{t+1}}{\partial C_t} \right] \\
+& + \delta \cdot \mathbb{E}_t \left[ \frac{\partial V_{t+1}}{\partial W_{t+1}} \cdot \frac{\partial W_{t+1}}{\partial W_t} \right] \\
+= ~& \delta \mathbb{E}_t \left[ \frac{\partial V_{t+1}}{\partial W_{t+1}} R_{w,t+1} \right].
+\end{aligned}
+$$
+
+Combine FOC and Envelope theorem, we have $\frac{\partial V_t}{\partial W_t} = C_t^{-\gamma} \cdot S_t^{-\gamma}$, and
+$$
+C_t^{-\gamma} \cdot S_t^{-\gamma} = \mathbb{E}_t [ \delta \cdot C_{t+1}^{-\gamma} \cdot S_t^{-\gamma} \cdot R_{w,t+1} ]
+$$
+
+$$
+\mathbb{E}_t \left[ \delta \cdot \left( \frac{C_{t+1}}{C_t} \cdot \frac{S_{t+1}}{S_t} \right)^{-\gamma} \cdot R_{w,t+1} \right] = 1, ~~ \therefore ~ M_{t+1} = \delta \cdot \left( \frac{C_{t+1}}{C_t} \cdot \frac{S_{t+1}}{S_t} \right)^{-\gamma}
+$$
+
+FOC w.r.t. $\bar \omega_t$, we can get
+$$
+\begin{aligned}
+& \delta \cdot \mathbb{E}_t \left[ \frac{\partial V_{t+1}}{\partial W_{t+1}} \cdot (W_t - C_t) ~ xR_{t+1} \right] = 0, \\
+\therefore ~ & \mathbb{E}_t \left[ \delta \cdot \left( \frac{C_{t+1}}{C_t} \cdot \frac{S_{t+1}}{S_t} \right)^{-\gamma} \cdot xR_{t+1} \right] = 0.
+\end{aligned}
+$$
+
+$$
+\log M_{t+1} = m_{t+1} = \log \delta - \gamma \tilde{\Delta c}_{t+1} - \gamma \cdot \Delta s_{t+1}
+$$
+
+$$
+\begin{aligned}
+\Delta s_{t+1} = ~& \log S_{t+1} - \log S_t = s_{t+1} - s_t \\
+= ~& (1-\phi) \cdot \bar s - (1-\phi) s_t + \phi s_t - \phi s_t + \lambda(s_t) \cdot \tilde{\Delta c}_{t+1} \\
+= ~& (1-\phi) \cdot (\bar s - s_t) + \lambda(s_t) \cdot \tilde{\Delta c}_{t+1}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\therefore ~ m_{t+1} = ~& \log \delta - \gamma (1-\phi)(\bar s - s_t) - \gamma \cdot \tilde{\Delta c}_{t+1} - \gamma \cdot \lambda(s_t) \cdot \tilde{\Delta c}_{t+1} \\
+= ~& a_t^{(CC)} - \gamma (1 + \lambda(s_t)) \cdot \tilde{\Delta c}_{t+1}
+\end{aligned}
+$$
+
+$\gamma_t$ introduces time varying risk aversion, thus introduce more volatility, as the risk premium
+$$
+\gamma_t \cdot \mathbb{Cov}_t(\Delta c, xr_e)
+$$
+the conditional risk premium depends on $\gamma_t$, and $\gamma_t$ is time varying. Thus, the unconditional risk premium volatility increases.
+
 
 ## Question 4
 
