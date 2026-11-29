@@ -315,3 +315,70 @@ This log is independent of `Pset 1/AI_INTERACTIONS.md` and `Pset 2/AI_INTERACTIO
 - **Type(s) of assistance:** formatting/translation (handwriting to LaTeX, notation alignment, equation layout); math review; economic-reasoning review; other (PDF build and tool setup).
 - **Grouped minor follow-ups:** none.
 - **Git commit after interaction:** recorded in the Git log as the commit that adds this entry (message prefix `TP: after Pset 3 Q3(a)-(c)`).
+
+### Entry 8 — 2026-11-29 — Pset 3, whole problem set (review for errors and omissions)
+
+- **Problem-set item:** Pset 3, all questions (1(a)–1(e), 2(a)–2(e), 3(a)–3(e), 4(a)–4(c)), as they stand in `Pset 3/answers.md` at commit `e5282c4`.
+- **Student's substantive prompt:** "/tp check the whole homework, spot where i did wrong, and where i missed."
+- **Purpose:** Check every derivation and every written explanation in the answer sheet against `Problem Set 3.pdf`; report errors and missing parts without correcting them.
+- **Git commit before interaction:** `4f00760` (empty; the working tree was clean and nothing had changed since `e5282c4`).
+- **Assistance provided:**
+  - Read every line of `answers.md` and the full question text. Checked each algebraic step of Questions 1 and 2 again, including those not checked before: 1(a)–1(d) had not been checked line by line in any earlier entry, and Q2 was only checked while transcribing (Entry 2). Re-checked that every item reported in Entries 2, 4, 6 and 7 is still in the file; all are, since the file has not changed. Recomputed r_f in 4(b)/4(c) from Equation 4.8 and the monthly parameters (0.1323% per month, 1.59% per year, as in the tables).
+  - Reported the findings to the student, by question, separating errors from missing parts.
+- **Files inspected:** `Pset 3/answers.md`; `Pset 3/Problem Set 3.pdf` (extracted text, all questions); `Pset 3/AI_INTERACTIONS.md` (Entries 1–7); `Pset 3/output/q4a_summary.md`, `q4b_summary.md`, `q4c_table.md`, and the listing of `Pset 3/output/`.
+- **Files directly modified by AI:** `Pset 3/AI_INTERACTIONS.md` (this entry) only. `answers.md` and `HW3-answers.pdf` were not changed.
+- **New errors found in this review (not reported in earlier entries; AI did not correct any of them):**
+  - Q1-1. 1(a): "let R_{o,t+1} = R_{f,t+1}". The problem has R_{o,t+1} = R_{f,t}, known at t, which is the reason Cov_t(R_o, xR) = 0. The answer does not give that reason. Minor: Σ_{R_o} in the objective vs Σ_{R_o,t} in the definition.
+  - Q1-2. 1(b): the last step to Equation 1.5 multiplies by Var_t(R_w)/E_t[xR_w] and then treats γ_t·Var_t(R_w)/E_t[xR_w] as 1. The answer's own previous display gives E_t[xR_w] = γ_t·Var_t(R_w) − γ_t·Cov_t(R_o, R_w), so the factor is 1 only if Cov_t(R_o, R_w) = 0. That condition is not stated. "SPF" in the sentence before is unclear.
+  - Q1-3. 1(c), second method:
+    - The display ω̄* = λΣ⁻¹E_t[xR] + γΣ⁻¹𝟙 has the opposite signs from the FOC just above it, Σω̄ + λE_t[xR] + γ𝟙 (which also lacks "= 0"). The following lines (ω̄′Σω̄ = −λμ − γ and the two equations used to solve for λ*, γ*) use the FOC's signs, so the later results are right but this display is inconsistent.
+    - The conditions list "λ, γ ≥ 0". γ multiplies an equality constraint, so it has no sign restriction. With +λ on a "≥" constraint in a minimization, the multiplier satisfies λ ≤ 0; the answer's own −λ* is positive when μ exceeds the mean of the minimum-variance portfolio.
+    - Smaller points: "Lagrangian for this maximization problem" (it is a minimization); ω without a bar and "1 = 𝟙′ω̄′" with an extra transpose in the constraint; γ used for a multiplier while γ is risk aversion.
+  - Q1-4. 1(c): "thus ω̄* = Σ⁻¹E/(𝟙′Σ⁻¹E)" does not show the step that removes the Σ⁻¹𝟙 term at μ*. Two transposes are missing in E_t[xR]Σ⁻¹E_t[xR] (the Var_t[xR_max] line and the investor-weight line). Minor.
+  - Q1-5. 1(d):
+    - The summation index j in Σ_j^J is the same letter as the free index in ω̄_{j,t} (the problem uses k).
+    - The weights are written ω̄_{m,t}, ω̄_{j,t}, while Equation 1.13 has ω, and ϖ_{m,t} is the market-cap weight in 1(b).
+    - "the sharpe ratio square for the single hedge portfolio" labels SR[xR_max]².
+    - The square root is taken without the assumption α_{H,t} > 0.
+    - σ_{ε,t} is used where Equation 1.14 has σ_{ε,H,t}.
+    - That Σ_xR is diagonal (Cov_t[xR_m, ε_j] = Cov_t[ε_j, ε_k] = 0) is not said.
+  - Q2-1. 2(a): the reason given for ∂vw_{t+1}/∂cw_t = 0 is the chain rule through cw_{t+1} only. cw_t also changes W_{t+1}, and what makes vw_{t+1} independent of it is the hint's conjecture that V_t/W_t does not depend on W_t. Minor.
+  - Q2-2. 2(a), "Thus the SDF is written as": the ϖ FOC is unchanged when m is shifted by a constant, so it does not pin down the constant. With the constant written, E_t[e^{m_{t+1}}·R_{w,t+1}] = δ, not 1, and the implied a_t differs from Equation 2.9 by log δ. 2(a) only needs Equation 2.3, which holds for any a_t, but the line is labelled as the SDF.
+  - Q2-3. 2(a): (1) and (2) are expansions of E_t[m + r] + ½Var_t(m + r). The relation that connects them before "⇒" is not stated: E_t[e^m R_j] = E_t[e^m R_o] from Equation 2.3, then lognormality. Minor.
+- **Earlier findings still in the file (unchanged since they were reported):**
+  - Entry 4(a): the α_{j,t}σ² numerator of ω̄_{j,t} in 1(d) and the subscript σ²_{ε,j,y}.
+  - Entry 2 item 2: exp{xr − r_w} in 2(a). Item 3: Var_t(m + r_j) and ½Var_t(r_j) in step (2). Item 4: cancelling ω̄′ in 2(b). Item 5: "=" for "≈". Item 6: log(W_{t+1}/W_t) in 2(d).
+  - Entry 6: D1–D4 (3(d)), E1–E4 (3(e)), R1–R8.
+  - Entry 7: A1–A3 (3(a)), B1 (3(b)), C1 (3(c)), RA1–RC2.
+- **Economic-reasoning review of paragraphs not reviewed before (critique only; nothing changed):**
+  - R1d. 1(d):
+    - "the maximium sharpe ratio portfolios is SDF" is imprecise: the SDF is a linear function of that portfolio's return, not the portfolio.
+    - The paragraph does not use Equation 1.14, i.e., what it implies about when adding a hedging portfolio raises the attainable Sharpe ratio above the market's.
+  - R1e. 1(e):
+    - No numbers from the tables are cited.
+    - The paragraph is about explaining variation (R²) and does not discuss the intercepts. In (iii) all three PCs have significant α (t = −3.37, 3.52, 3.39), and in (ii) PC2 has t = 2.29. It does not connect explaining covariation to explaining expected returns, which a motivation for a pricing model needs.
+    - The limitation is stated in general terms and does not discuss anything specific to this exercise.
+  - R2b. 2(b):
+    - "Myopic demand because it is the demand when we assume log utility": the first term depends on γ ≠ 1. The answer does not say what "myopic" refers to, or what the second term hedges (its covariance is with vw).
+    - "Goes to zero when γ = 1" leaves out the other case in which the term is zero, Cov_t(vw, xr) = 0.
+  - R2c. 2(c):
+    - The answer does not name R_w, which is what the hint points to: what R_w is in Equation 2.5 versus 2.8.
+    - "Agent … adjusting the expected return through prices": the representative investor takes prices as given.
+    - The analogous difference between Equation 2.4 and the SDF implied by 2.8 (from the hint) is not discussed.
+  - R2d. 2(d):
+    - Equation 2.11 is not substituted into 2.8 (what Cov_t[vw, xr_j] becomes), which is what the question asks to use.
+    - "When price goes down, N_E goes up" is not connected to news about future returns.
+    - N_V as "future aggregate value risk" is vague.
+    - "CAMP" (CAPM).
+- **Missing parts (questions or sub-questions with no answer):**
+  - 2(b): the effect of the hedging demand when γ > 1.
+  - 2(d): combining Equation 2.9 with E_t[e^m R_w] = 1, the method the question asks for (the answer instead plugs cw* into the value function); the forward iteration to Equation 2.11.
+  - 2(e): justifying the SDF from 2(c)–2(d), and relating the signs of the b's to γ.
+  - 3(d): the statement that the model collapses to Equation 3.5 iff γ = 1/ψ.
+  - 1(c): γ_max = E_t[xR_max]/Var_t[xR_max] is checked but not written out; R_o = R_f is not mentioned.
+  - Q4: the optional comparisons with Campbell and Cochrane (1999), Figures 3–4 and Table 2. Q4 has no text written by the student; the question asks only for the solutions, plots and moments, which are there.
+- **Presentation:** the Question 2 heading has no title. Typos: "porfolio", "weigth", "maximium", "becasue", "myoptic", "CAMP", "covement", "Even through", "SPF".
+- **Substantive math / economic / econometric suggestions made:** none. Every item states what is wrong or missing and why, without a corrected step or a rewritten argument. Where the reason depends on a fact (e.g., the sign of the KKT multiplier, the constant in Q2-2, the α t-statistics in 1(e)), the fact is stated to explain the criticism.
+- **Type(s) of assistance:** math review; economic-reasoning review; other (completeness check).
+- **Grouped minor follow-ups:** none.
+- **Git commit after interaction:** recorded in the Git log as the commit that adds this entry (message prefix `TP: after Pset 3 whole problem set`).
