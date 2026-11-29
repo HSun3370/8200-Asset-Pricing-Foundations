@@ -497,9 +497,100 @@ The part $Cov_t(r_w,xr_j)$ is CAMP component measures aggregate market risk. $N_
 
 ###
 
-###
+Take FOC w.r.t. $C_t$:
+$$
+0 = C_t^{-\gamma} + \delta \cdot \mathbb{E}_t \left[ \frac{\partial V_{t+1}}{\partial W_{t+1}} \cdot \frac{\partial W_{t+1}}{\partial W_t} \cdot \frac{\partial W_t}{\partial C_t} \right]
+$$
+
+$$
+\frac{\partial W_t}{\partial C_t} = -1, ~~~~ \frac{\partial W_{t+1}}{\partial W_t} = R_{w,t+1}, ~~~~ \therefore ~~ C_t^{-\gamma} = \delta ~ \mathbb{E}_t \left[ \frac{\partial V_{t+1}}{\partial W_{t+1}} \cdot R_{w,t+1} \right]
+$$
+
+Take FOC w.r.t. $W_t$:
+$$
+\frac{\partial V_t}{\partial W_t} = C_t^{1-\gamma} + \delta \cdot \mathbb{E}_t \left[ \frac{\partial V_{t+1}}{\partial W_t} \right] = C_t^{-\gamma}, ~~~~ \therefore ~~ \frac{\partial V_{t+1}}{\partial W_{t+1}} = C_{t+1}^{-\gamma}
+$$
+
+Take FOC w.r.t. $\bar \omega_t$:
+$$
+\delta \cdot \mathbb{E}_t \left[ \frac{\partial V_{t+1}}{\partial W_{t+1}} \cdot \frac{\partial W_{t+1}}{\partial \bar \omega_t} \right] = \delta \cdot \mathbb{E}_t \left[ \frac{\partial V_{t+1}}{\partial W_{t+1}} \cdot xR_{t+1} \right] \cdot (W_t - C_t) = 0.
+$$
+
+$$
+\therefore ~~ 1 = \delta \cdot \mathbb{E}_t \left[ \frac{\partial V_{t+1} / \partial W_{t+1}}{C_t^{-\gamma}} \cdot R_{w,t+1} \right] = \mathbb{E}_t \left[ \delta \cdot \frac{C_{t+1}^{-\gamma}}{C_t^{-\gamma}} \cdot R_{w,t+1} \right].
+$$
+
+$$
+0 = \mathbb{E}_t \left[ \delta \cdot \frac{C_{t+1}^{-\gamma}}{C_t^{-\gamma}} \cdot xR_{t+1} \right]
+$$
+
+$$
+M_{t+1} = \delta \cdot \left( \frac{C_{t+1}}{C_t} \right)^{-\gamma}.
+$$
+
+Equating market weights with portfolio demand, one can get CCAPM. In representative investor world, the investor holds all assets. She sets the prices of assets to let expected return satisfies her optimal demand.
 
 ###
+
+$$
+m_{t+1} = \log M_{t+1} = \log \delta - \gamma \log \frac{C_{t+1}}{C_t} = \log \delta - \gamma \Delta c_{t+1}.
+$$
+
+$$
+\begin{aligned}
+& \mathbb{E}_t [ M_{t+1} \cdot R_{t+1} ] = \mathbb{E}_t [ \exp \{ m_{t+1} + r_{t+1} \} ] = 1, \\
+& \mathbb{E}_t [ m_{t+1} + r_{t+1} ] + \frac{1}{2} \mathbb{Var}_t ( m_{t+1} + r_{t+1} ) = 0.
+\end{aligned}
+$$
+
+(1) For risk-free rate, $1 = \mathbb{E}_t [ \exp \{ m_{t+1} + r_{f,t} \} ]$.
+$$
+\mathbb{E}_t [ m_{t+1} + r_{f,t} ] + \frac{1}{2} \mathbb{Var}_t ( m_{t+1} ) = \log \delta - \gamma ~ \mathbb{E}_t [ \Delta c ] + \frac{1}{2} \gamma^2 \cdot \mathbb{Var}_t [ \Delta c ] + r_{f,t} = 0.
+$$
+
+$$
+\therefore ~~ r_{f,t} = - \log \delta + \gamma \cdot \mathbb{E}_t [ \Delta c ] - \frac{1}{2} \cdot \gamma^2 \cdot \mathbb{Var}_t [ \Delta c ]
+$$
+
+(2) For risky asset, $1 = \mathbb{E}_t [ e^{m_{t+1}} \cdot R_{e,t+1} ]$ implies that
+$$
+\begin{aligned}
+& \mathbb{E}_t [ m_{t+1} + r_{e,t} ] + \frac{1}{2} \mathbb{Var}_t ( m_{t+1} + r_{e,t} ) \\
+& = \log \delta - \gamma ~ \mathbb{E}_t [ \Delta c ] + \mathbb{E}_t [ r_e ] \\
+& ~~~~ + \frac{1}{2} \gamma^2 \cdot \mathbb{Var}_t [ \Delta c ] + \frac{1}{2} \mathbb{Var}_t ( r_e ) + \mathbb{Cov}_t ( - \gamma \cdot \Delta c, xr_e ) = 0
+\end{aligned}
+$$
+
+$$
+\therefore ~~ \mathbb{E}_t [ r_e ] + \frac{1}{2} \mathbb{Var}_t ( r_e ) = - \log \delta + \gamma \cdot \mathbb{E}_t [ \Delta c ] - \frac{1}{2} \gamma^2 \cdot \mathbb{Var}_t [ \Delta c ] + \gamma \cdot \mathbb{Cov}_t ( \Delta c, xr_e )
+$$
+
+$$
+\mathbb{E}_t [ r_e ] - r_{f,t} + \frac{1}{2} \mathbb{Var}_t ( r_e ) = \gamma \cdot \mathbb{Cov}_t ( \Delta c, xr_e ).
+$$
+
+$$
+\mathbb{E}_t [ xr_e ] + \frac{1}{2} \mathbb{Var}_t ( xr_e ) = \gamma \cdot \mathbb{Cov}_t ( \Delta c, xr_e )
+$$
+
+where $\mathbb{Var}_t ( r_e ) = \mathbb{Var}_t ( xr_e )$, and $\mathbb{Cov}_t ( \Delta c, r_e ) = \mathbb{Cov}_t ( \Delta c, xr_e )$.
+
+Explanation:
+
+- $\delta$ is discount factor, $\delta$ increases with lower interest rate.
+- $\gamma \cdot \mathbb{E}_t [ \Delta c ]$ reflects economic growth. Higher economic growth leads to higher interest rate.
+- $-0.5 \cdot \gamma^2 \cdot \mathbb{Var}_t [ \Delta c ]$ reflects the volatility of economic growth. Volatility growth lowers interest rate.
+- Higher $\gamma$ leads to higher risk aversion, thus lower prices and higher expected return. High $\mathbb{Cov}_t ( \Delta c, xr_e )$ is high risk.
+
+Equity Premium Puzzle means equation 3.7 cannot explain high risk premium, as the volatility of $\Delta c$ and $\mathbb{Cov} ( \Delta c, xr_e )$ is very low, it requires very high $\gamma$ to explain the risk premium.
+
+In this canonical CCAPM, the equity premium volatility is bounded by the $\gamma \cdot \mathbb{Cov} ( \Delta c, xr_e )$, when equity premium is positive. As the covariance between $\Delta c$ and $xr_e$ is very low, one needs gigantic risk aversion $\gamma$ to explain the high $\mathbb{Var} ( xr_e )$.
+
+###
+
+Higher probability of consumption growth disaster will lower the risk free rate, as $DR_f < 0$, $\frac{\partial DR_f}{\partial \pi} < 0$. People are panic about future disaster so they try to save to hedge the disaster, holding more safe assets, drive up price and drive down rate. And larger disaster, similarly, drives down the interest rate.
+
+Higher probability of disaster also increase the risk premium. And larger size of disaster creates higher risk premium.
 
 ###
 
@@ -513,7 +604,7 @@ $$
 The maximization problem becomes:
 $$
 \begin{aligned}
-vw_t = \max_{cw_t, \bar \omega_t} ~ \frac{1}{1-\frac{1}{\psi}} \log \Big[ & (1-\delta) \exp \{ (1-\frac{1}{\psi}) cw_t \} \\
+vw_t = ~& \max_{cw_t, \bar \omega_t} ~ \frac{1}{1-\frac{1}{\psi}} \log \Big[ (1-\delta) \exp \{ (1-\frac{1}{\psi}) cw_t \} \\
 & + \delta ~ \mathbb{E}_t \left[ \exp \{ (1-\gamma) vw_{t+1} + (1-\gamma) \log (1-e^{cw_t}) + (1-\gamma) r_{w,t+1} \} \right]^{\frac{1-\frac{1}{\psi}}{1-\gamma}} \Big]
 \end{aligned}
 $$
@@ -546,7 +637,10 @@ $$
 
 Observe two equations, we have
 $$
-0 = (1-\delta) \exp \{ (1-\frac{1}{\psi}) \cdot cw_t \} + \left[ \exp \{ (1-\frac{1}{\psi}) vw_t \} - (1-\delta) \exp \{ (1-\frac{1}{\psi}) cw_t \} \right] \frac{- \exp \{ cw_t \}}{1 - \exp \{ cw_t \}}.
+\begin{aligned}
+0 = ~& (1-\delta) \exp \{ (1-\frac{1}{\psi}) \cdot cw_t \} \\
+& + \left[ \exp \{ (1-\frac{1}{\psi}) vw_t \} - (1-\delta) \exp \{ (1-\frac{1}{\psi}) cw_t \} \right] \frac{- \exp \{ cw_t \}}{1 - \exp \{ cw_t \}}.
+\end{aligned}
 $$
 
 $$
@@ -629,7 +723,8 @@ FOC w.r.t. $\bar \omega_t$, I get
 $$
 \begin{aligned}
 & \delta ~ \mathbb{E}_t [ \exp \{ ... \} ]^{\frac{1-\frac{1}{\psi}}{1-\gamma} - 1} \\
-& \cdot \mathbb{E}_t \left[ \exp \{ (1-\gamma) vw_{t+1} + (1-\gamma) \log (1-e^{cw_t}) + (1-\gamma) r_{w,t+1} \} \cdot \frac{xR_{t+1}}{R_{o,t+1} + \bar \omega_t' xR_{t+1}} \right] = 0.
+& \cdot \mathbb{E}_t \left[ \exp \{ (1-\gamma) vw_{t+1} + (1-\gamma) \log (1-e^{cw_t}) + (1-\gamma) r_{w,t+1} \} \cdot \frac{xR_{t+1}}{R_{o,t+1} + \bar \omega_t' xR_{t+1}} \right] \\
+& = 0.
 \end{aligned}
 $$
 
