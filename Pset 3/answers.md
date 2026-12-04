@@ -6,7 +6,7 @@
 
 ## Question 1
 ### 
-The porfolio allocation problem is 
+The portfolio allocation problem is 
 $$
 \begin{aligned}
 \max_{\bar \omega}~~ & \mathbb{E}_t[R_{o,t+1} +\bar \omega' xR_{t+1}  ] \\
@@ -83,7 +83,7 @@ $$
 Imposing $\mathbb{1}'\bar \omega_{max,t}  =1$, we can get 
 $$\bar \omega_{max,t}  =\frac{\Sigma_{xR,t}^{-1}\mathbb{E}_t[  xR  ]}{\mathbb{1}' \Sigma_{xR,t}^{-1}\mathbb{E}_t[  xR  ]}. $$
 
-This textbook method of deriving optimal sharpe ratio portfolio is too ad-hoc to me. I would prefer another method. First solve minimizing variance problem given porfolio weights constraint and target portfolio return $\mu$, then maximize the sharpe ratio by choosing target portfolio return $\mu$.
+This textbook method of deriving optimal sharpe ratio portfolio is too ad-hoc to me. I would prefer another method. First solve minimizing variance problem given portfolio weights constraint and target portfolio return $\mu$, then maximize the sharpe ratio by choosing target portfolio return $\mu$.
 
 $$
 \min_{\bar \omega_t} ~~ \frac{1}{2}\bar \omega_t' \Sigma_{xR} \bar \omega_t, ~~~s.t. ~ \omega_t' \mathbb{E}_t[  xR  ] \geq\mu, 1 = \mathbb{1}'\bar \omega_{ t}'
@@ -145,7 +145,7 @@ $$
 \mathbb{Var}_t[  xR_{max}  ] = \frac{ \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ]}{\mathbb{1}' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ] }'   \Sigma_{xR} \frac{ \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ]}{\mathbb{1}' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ] } =  \frac{\mathbb{E}_t[  xR  ] \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ]}{(\mathbb{1}' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ] )^2}
 $$
 
-For the investor, the portfolio weigth is 
+For the investor, the portfolio weight is 
 
 $$
 \begin{aligned}
@@ -206,7 +206,7 @@ $$
 \pi_{H,t} = \frac{\alpha_H/ \sigma_{\epsilon,t}^2}{\mu_{m,t}/\sigma^2_{m,t} + \alpha_H/ \sigma_{\epsilon,t}^2}, ~~1- \pi_{H,t} = \frac{\mu_{m,t}/\sigma^2_{m,t}}{\mu_{m,t}/\sigma^2_{m,t} + \alpha_H/ \sigma_{\epsilon,t}^2}, 
 $$
 
-The, the sharpe ratio square for the single hedge portfolio is 
+Then, the sharpe ratio square for the single hedge portfolio is 
 $$
 \begin{aligned}
 \mathbb{SR}[ xR_{max}]^2 &=  \frac{[(1-\pi_{H,t} )\mu_{m,t} + \pi_{H,t} \alpha_{H,t}]^2}{(1-\pi_{H,t} )^2 \sigma_{m,t}^2 + \pi_{H,t}^2 \sigma^2_{\epsilon,t} } \\
@@ -223,7 +223,7 @@ $$
 \alpha_H/ \sigma_{\epsilon,t}=\sqrt{\mathbb{SR}[ xR_{max}]^2-\mathbb{SR}[ xR_m]^2   }.
 $$
 
-Reduced-form multifactor models are looking for high $\alpha_H/ \sigma_{\epsilon,t}$, which is equivalent to maximize the sharpe ratio of factors. And we know that the maximium sharpe ratio portfolios is SDF which prices all assets, so multifactor models are constructing a SDF that with higher sharpe ratio to price all assets. 
+Reduced-form multifactor models are looking for high $\alpha_H/ \sigma_{\epsilon,t}$, which is equivalent to maximize the sharpe ratio of factors. And we know that the maximum sharpe ratio portfolios is SDF which prices all assets, so multifactor models are constructing a SDF that with higher sharpe ratio to price all assets. 
 
 
 
@@ -239,10 +239,10 @@ Reduced-form multifactor models are looking for high $\alpha_H/ \sigma_{\epsilon
 ```{include} output/q1e_table_ff3.md
 ```
  
-3-factor tries to explain the covement of stock excess returns. They explains large parts of variations of first three components. The limitation is about economic meaning. Even through we can find factors that explains covement, we can't learn from the factor about the economic meaning and any risk-return relations. 
+3-factor tries to explain the comovement of stock excess returns. They explains large parts of variations of first three components. The limitation is about economic meaning. Even though we can find factors that explains comovement, we can't learn from the factor about the economic meaning and any risk-return relations. 
 
 
-##
+## Question 2
 
 ### 
 
@@ -444,7 +444,7 @@ $$
 \end{aligned}
 $$
 
-The first term is Myopic demand becasue it is the demand when we assume log utility. And the second term is the additional term besides the myoptic demand, the product of assuming Epstein-Zin recursive utility, and it goes to zero when we set $\gamma =1 $. 
+The first term is Myopic demand because it is the demand when we assume log utility. And the second term is the additional term besides the myopic demand, the product of assuming Epstein-Zin recursive utility, and it goes to zero when we set $\gamma =1 $. 
 
 ###
 Equation 2.5 is the portfolio choice, but equation 2.8 is pricing equation. In equation 2.5, we solves agent's portfolio choice problem, given the expected return and covariance matrices. In equation 2.8, we equate demand with supply, where agent cannot adjust portfolio weights but instead adjusting the expected return through prices. This is the conceptual difference. 
@@ -486,7 +486,7 @@ $$
 \mathbb{Var}_t( vw + r_w ) = \mathbb{Var}_t( \log V_{t+1} ) = \mathbb{Var}_t( v ).
 $$
 
-The part $Cov_t(r_w,xr_j)$ is CAMP component measures aggregate market risk. $N_E$ reflects investment opportunities, because when price goes down, $N_E$ goes up. $N_v$ reflect the volatility change of future value function, which reflect future aggregate value risk.
+The part $Cov_t(r_w,xr_j)$ is CAPM component measures aggregate market risk. $N_E$ reflects investment opportunities, because when price goes down, $N_E$ goes up. $N_v$ reflect the volatility change of future value function, which reflect future aggregate value risk.
 
 ###
 

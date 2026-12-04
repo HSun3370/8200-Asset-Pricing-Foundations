@@ -382,3 +382,30 @@ This log is independent of `Pset 1/AI_INTERACTIONS.md` and `Pset 2/AI_INTERACTIO
 - **Type(s) of assistance:** math review; economic-reasoning review; other (completeness check).
 - **Grouped minor follow-ups:** none.
 - **Git commit after interaction:** recorded in the Git log as the commit that adds this entry (message prefix `TP: after Pset 3 whole problem set`).
+
+### Entry 9 — 2026-12-04 — Pset 3, whole problem set (request to correct the mistakes found in Entry 8)
+
+- **Problem-set item:** Pset 3, all questions; the mistakes listed in Entry 8.
+- **Student's substantive prompt:** "can you correct my mistakes? /tp"
+- **Purpose:** Correct the errors reported in Entry 8.
+- **Git commit before interaction:** `823663b` (empty; the working tree was clean and nothing had changed since `2e94b6e`).
+- **Assistance provided:**
+  - *Declined (course AI policy):* AI did not correct any mathematical step or economic argument, because `AI_POLICY.md` §1(a)–(b) and `CLAUDE.md` reserve those corrections to the student. This applies to every item under "New errors found", "Earlier findings still in the file", "Economic-reasoning review" and "Missing parts" in Entry 8, and to notation inside derivations: the subscript y in 1(d), R_{f,t+1} in 1(a), the missing transposes in 1(c), and "=" for "≈" in 2(b). AI told the student it can explain any listed item in more detail on request.
+  - *Done (spelling and formatting only; allowed after the substantive content exists, `AI_POLICY.md` §1(a)–(b)):*
+    - In `Pset 3/answers.md`: "porfolio" → "portfolio" (2: 1(a) and 1(c)); "weigth" → "weight" (1(c)); "maximium" → "maximum" (1(d)); "covement" → "comovement" (2: 1(e)); "Even through" → "Even though" (1(e)); "becasue" → "because" and "myoptic" → "myopic" (2(b)); "CAMP" → "CAPM" (2(d)); "The, the" → "Then, the" (1(d)).
+    - Title "Question 2" added to the empty `##` heading of Question 2.
+    - Grammar, capitalization and wording were not changed.
+    - "SPF" in 1(b) was left as written because its intended word is not clear from the text; the student was asked what it should be.
+  - *PDF:*
+    - Rebuilt `HW3-answers.pdf` with the same tools as Entry 7 (Node.js v22.23.5, SHA-256 checked again, and `mystmd` 1.14.0, reinstalled into the session scratchpad after the system's temporary-file cleanup had removed the earlier copies).
+    - The PDF has 16 pages. Its extracted text shows the corrected words and the "Question 2" heading, and no LaTeX source remains.
+- **Files inspected:** `Pset 3/answers.md`; `Pset 3/AI_INTERACTIONS.md` (Entry 8); the rebuilt `HW3-answers.pdf` (extracted text).
+- **Files directly modified by AI:**
+  - `Pset 3/answers.md`: 9 lines changed (the 11 word corrections above, on 8 lines, and the heading).
+  - `HW3-answers.pdf`: rebuilt.
+  - `Pset 3/AI_INTERACTIONS.md`: this entry.
+- **Errors / omissions / ambiguities identified:** the intended word for "SPF" in 1(b) (asked of the student; not changed). No new mathematical or economic findings.
+- **Substantive math / economic / econometric suggestions made:** none. All changes are spelling and a heading title.
+- **Type(s) of assistance:** formatting/translation (spelling, heading); other (declined request to correct mathematics and economic reasoning; PDF rebuild).
+- **Grouped minor follow-ups:** none.
+- **Git commit after interaction:** recorded in the Git log as the commit that adds this entry (message prefix `TP: after Pset 3 whole problem set - typo`).
