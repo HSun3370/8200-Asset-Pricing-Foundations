@@ -525,3 +525,46 @@ This log is independent of `Pset 1/AI_INTERACTIONS.md` and `Pset 2/AI_INTERACTIO
 - **Type(s) of assistance:** math review; economic-reasoning review; formatting/translation (notation and spelling fixes); other (PDF rebuild).
 - **Grouped minor follow-ups:** none.
 - **Git commit after interaction:** recorded in the Git log as the commit that adds this entry (message prefix `TP: after Pset 3 whole problem set - re-check`).
+
+### Entry 11 — 2026-12-04 — Pset 3, whole problem set (wrap-up: PDF rebuild and reproducibility check)
+
+- **Problem-set item:** Pset 3, whole problem set (submission).
+- **Student's substantive prompt:** "/tp can you generate AI useage and then wrap up this homework, and push to the github,"
+- **Purpose:**
+  - Prepare the submission: rebuild `HW3-answers.pdf` from the final `answers.md`, and check that the results can be reproduced from the files in the repository.
+  - The other two parts of the request are handled outside this entry:
+    - Generating `Pset 3/AI_USAGE.md` uses the exact prompt in `AI_POLICY.md` §2(e), which forbids modifying `AI_INTERACTIONS.md` while doing so. It follows this entry, between its own snapshot commits, as for Pset 1 and Pset 2.
+    - Pushing to GitHub happens after that and changes no files.
+- **Git commit before interaction:** `55dc7d8`. It records the student's own edit to 2(d) in `Pset 3/answers.md` made after `6002f1b`: 3 lines added and 3 removed. The edit adds a sentence on the covariance with r_w as the CAPM market risk factor, writes "(γ−1)N_E", and removes "This can be reviewed as a market risk factor" for N_V.
+- **Assistance provided:**
+  - *Reproducibility check:*
+    - Created a temporary Python 3.14.6 virtual environment in the session scratchpad. The repository's `requirements.txt` targets Python 3.12 on Windows, and this Mac had no numpy.
+    - Installed numpy 2.5.5, pandas 3.1.2, matplotlib 3.11.2, linearmodels 7.1, scipy 1.18.1 and tabulate. Some of these differ slightly from the pinned versions.
+    - Ran all six scripts in `Pset 3/code/`: `q1e.py`, `q2e.py`, `q4a.py`, `q4b.py` and `q4c.py`; `q4_model.py` is imported by the Q4 scripts.
+  - *Results of the check:*
+    - Every table included in the PDF (`q1e_table_mkt.md`, `q1e_table_ff3.md`, `q2e_table.md`, `q4a_summary.md`, `q4b_summary.md`, `q4c_table.md`) and both figures (`q4a_pd.png`, `q4b_er.png`) came out byte-identical to the committed files.
+    - Seven CSVs differed only in the last digits: largest absolute difference 9.6e-12, largest relative difference 6.0e-12. The non-numeric columns and shapes were identical. These are floating-point differences from the library versions.
+    - The committed CSVs were restored with `git checkout`, so no output file is changed by this interaction.
+  - *PDF:*
+    - Rebuilt `HW3-answers.pdf` with Node.js v22.23.5 and `mystmd` 1.14.0, as in Entries 7, 9 and 10.
+    - 17 pages. The extracted text contains the student's new 2(d) sentence and no raw LaTeX.
+    - Build warnings were as before: five "Unhandled Typst conversion for node of html" warnings from the hidden comments, and two errors from files that are not exported (`Pset 2/answers.md:134`, `Pset 3/AI_INTERACTIONS.md:67`).
+  - *Completeness of the repository:* every data file, script, output and handwritten scan that Pset 3 uses is tracked by Git, and none is excluded by `.gitignore`.
+  - *No review:* the student's new 2(d) text was not reviewed, because the student did not ask for a check in this interaction.
+- **Files inspected:**
+  - `Pset 3/answers.md` (diff since `6002f1b`)
+  - `Pset 3/code/*.py` (imports and paths)
+  - `requirements.txt`, `.gitignore`
+  - `Pset 3/output/*` (compared with the re-run)
+  - `git ls-files "Pset 3"`
+  - the rebuilt `HW3-answers.pdf` (extracted text)
+  - `Pset 3/AI_INTERACTIONS.md`
+- **Files directly modified by AI:**
+  - `HW3-answers.pdf`: rebuilt.
+  - `Pset 3/AI_INTERACTIONS.md`: this entry.
+  - The re-run briefly overwrote the CSVs in `Pset 3/output/`. They were restored to their committed versions, so they show no change.
+- **Errors / omissions / ambiguities identified:** none new. The open items from Entries 6–10 are unchanged, apart from what the student's 2(d) edit addressed.
+- **Substantive math / economic / econometric suggestions made:** none. Running existing scripts and compiling the PDF are mechanical.
+- **Type(s) of assistance:** formatting/translation (PDF build); other (reproducibility check of the existing code; repository completeness check).
+- **Grouped minor follow-ups:** none.
+- **Git commit after interaction:** recorded in the Git log as the commit that adds this entry (message prefix `TP: after Pset 3 wrap-up`).
