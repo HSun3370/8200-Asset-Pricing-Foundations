@@ -488,9 +488,9 @@ $$
 \mathbb{Var}_t( vw + r_w ) = \mathbb{Var}_t( \log V_{t+1} ) = \mathbb{Var}_t( v ).
 $$
 
-$N_E$ reflects investment opportunities, because when price goes down, the future expected return and $N_E$ goes up. For less risk averse investor with $\gamma<1$, the decrease in log value-wealth ratio is a good thing as the demand for investing in value-wealth portfolio increases. This is reflecting the quote from Buffett "Greedy when others are fearful" :). 
-
- $N_V$ reflect the volatility change of future value function, which reflect future aggregate value risk. This can be reviewed as a market risk factor.
+The covariance between excess return and $r_w$ is the market risk factor in CAPM.
+$N_E$ reflects investment opportunities, because when price goes down, the future expected return and $(\gamma-1)N_E$ goes up. For less risk averse investor with $\gamma<1$, the decrease in log value-wealth ratio is a good thing as the demand for investing in value-wealth portfolio increases. This is reflecting the quote from Buffett "Greedy when others are fearful" :). 
+$N_V$ reflect the volatility change of future value function, which reflect future aggregate value risk.  
 
 ###
 
