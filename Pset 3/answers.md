@@ -180,7 +180,7 @@ $$
 $$
 and 
 $$
-\bar \omega_{j,t} = \frac{   \alpha_{j,t}  \sigma^2_{\epsilon,j,y} }{\mu_{m,t} / \sigma^2_{m,t}  + \sum_j^J  \alpha_{j,t} / \sigma^2_{\epsilon,j,y}   }
+\bar \omega_{j,t} = \frac{   \alpha_{j,t} / \sigma^2_{\epsilon,j,y} }{\mu_{m,t} / \sigma^2_{m,t}  + \sum_j^J  \alpha_{j,t} / \sigma^2_{\epsilon,j,y}   }
 $$
 
 <!-- The expected return for maximum sharpe ratio portfolio is 
@@ -446,8 +446,10 @@ $$
 
 The first term is Myopic demand because it is the demand when we assume log utility. And the second term is the additional term besides the myopic demand, the product of assuming Epstein-Zin recursive utility, and it goes to zero when we set $\gamma =1 $. 
 
+Assume $\gamma>1$, investor would hold less assets that have positive covariance between log value-wealth ratio and their excess returns. Thus, these assets' price go down and excess return go up in equilibrium.
+
 ###
-Equation 2.5 is the portfolio choice, but equation 2.8 is pricing equation. In equation 2.5, we solves agent's portfolio choice problem, given the expected return and covariance matrices. In equation 2.8, we equate demand with supply, where agent cannot adjust portfolio weights but instead adjusting the expected return through prices. This is the conceptual difference. 
+Equation 2.5 is the portfolio choice, but equation 2.8 is pricing equation. In equation 2.5, we solves agent's portfolio choice problem, given the expected return and covariance matrices. In equation 2.8, we equate demand with supply, where in equilibrium agent's demand, the optimal portfolio weights, determines the equilibrium returns and prices. This is the conceptual difference. 
 
 ###
 
@@ -486,12 +488,21 @@ $$
 \mathbb{Var}_t( vw + r_w ) = \mathbb{Var}_t( \log V_{t+1} ) = \mathbb{Var}_t( v ).
 $$
 
-The part $Cov_t(r_w,xr_j)$ is CAPM component measures aggregate market risk. $N_E$ reflects investment opportunities, because when price goes down, $N_E$ goes up. $N_v$ reflect the volatility change of future value function, which reflect future aggregate value risk.
+$N_E$ reflects investment opportunities, because when price goes down, the future expected return and $N_E$ goes up. For less risk averse investor with $\gamma<1$, the decrease in log value-wealth ratio is a good thing as the demand for investing in value-wealth portfolio increases. This is reflecting the quote from Buffet "Greedy when others are fearful" :). 
+
+ $N_v$ reflect the volatility change of future value function, which reflect future aggregate value risk. This can be reviewed as a market rusk factor.
 
 ###
 
 ```{include} output/q2e_table.md
 ```
+
+
+The SDF with News is 
+$$
+m_{t+1} = a_t - \gamma r_{w,t+1} - (\gamma-1) N_{E,t+1} - 0.5(\gamma-1)^2 N_{V,t+1}.
+$$
+In estimation we get $b_E$ is positive which means $\gamma-1>0$. $b_V$ should also be less than zero. 
 
 ## Question 3
 
@@ -588,9 +599,9 @@ In this canonical CCAPM, the equity premium volatility is bounded by the $\gamma
 
 ###
 
-Higher probability of consumption growth disaster will lower the risk free rate, as $DR_f < 0$, $\frac{\partial DR_f}{\partial \pi} < 0$. People are panic about future disaster so they try to save to hedge the disaster, holding more safe assets, drive up price and drive down rate. And larger disaster, similarly, drives down the interest rate.
-
-Higher probability of disaster also increase the risk premium. And larger size of disaster creates higher risk premium.
+Both $DR_f$ and $DR_e$ are greater than zero when $\gamma>0$ and $0<\ell <1$. Higher disaster size $\ell$ and higher disaster probability $\pi$ will enduce higher $DR_f$ and $DR_e$. 
+Higher  $DR_f $ will drive down the risk free rate, as  people are panic about future disaster so they try to save to hedge the disaster, holding more safe assets, drive up price of safe asset and drive down risk free rate. 
+At the same time, people would less prefer risky asset, thus increases the risk premium of risky asset. 
 
 ###
 
