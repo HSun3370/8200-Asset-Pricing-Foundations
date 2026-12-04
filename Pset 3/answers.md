@@ -10,7 +10,7 @@ The portfolio allocation problem is
 $$
 \begin{aligned}
 \max_{\bar \omega}~~ & \mathbb{E}_t[R_{o,t+1} +\bar \omega' xR_{t+1}  ] \\
-& - 0.5 \gamma_t (\bar \omega' \Sigma_{xR,t}\bar \omega +\Sigma_{R_o}+2\cdot\bar \omega' \mathbb{Cov}_t(R_{o,t+1},xR_{t+1})  ) ,
+& - 0.5 \gamma_t (\bar \omega' \Sigma_{xR,t}\bar \omega +\Sigma_{R_o,t}+2\cdot\bar \omega' \mathbb{Cov}_t(R_{o,t+1},xR_{t+1})  ) ,
 \end{aligned}
 $$
 where $\Sigma_{xR,t}:=\mathbb{Var}_t( xR_{t+1})$ and  $\Sigma_{R_o,t}:=\mathbb{Var}_t(R_{o,t+1} )$. FOC w.r.t $\bar \omega$:
@@ -21,7 +21,7 @@ The optimal portfolio allocation is thus
 $$
 \bar \omega_{\gamma,t} = \frac{1}{\gamma_t}  \Sigma_{xR,t}^{-1}\mathbb{E}_t[  xR   ]  - \Sigma_{xR,t}^{-1}  \mathbb{Cov}_t(R_{o },xR ).
 $$
-When a risk-free asset exists, let $R_{o,t+1} = R_{f,t+1}$ and $\mathbb{Cov}_t(R_{o },xR) =0$. Thus, 
+When a risk-free asset exists, let $R_{o,t+1} = R_{f,t}$ and $\mathbb{Cov}_t(R_{o },xR) =0$. Thus, 
 
 $$
 \bar \omega_{\gamma,t} = \frac{1}{\gamma_t}  \Sigma_{xR,t}^{-1}\mathbb{E}_t[  xR   ] .
@@ -86,15 +86,15 @@ $$\bar \omega_{max,t}  =\frac{\Sigma_{xR,t}^{-1}\mathbb{E}_t[  xR  ]}{\mathbb{1}
 This textbook method of deriving optimal sharpe ratio portfolio is too ad-hoc to me. I would prefer another method. First solve minimizing variance problem given portfolio weights constraint and target portfolio return $\mu$, then maximize the sharpe ratio by choosing target portfolio return $\mu$.
 
 $$
-\min_{\bar \omega_t} ~~ \frac{1}{2}\bar \omega_t' \Sigma_{xR} \bar \omega_t, ~~~s.t. ~ \omega_t' \mathbb{E}_t[  xR  ] \geq\mu, 1 = \mathbb{1}'\bar \omega_{ t}'
+\min_{\bar \omega_t} ~~ \frac{1}{2}\bar \omega_t' \Sigma_{xR} \bar \omega_t, ~~~s.t. ~ \bar \omega_t' \mathbb{E}_t[  xR  ] \geq\mu, 1 = \mathbb{1}'\bar \omega_{ t}
 $$
 Lagrangian for this maximization problem is 
 $$
-L =\frac{1}{2} \bar \omega_t' \Sigma_{xR} \bar \omega_t + \lambda [\omega_t' \mathbb{E}_t[  xR  ] - \mu]+ \gamma [ \mathbb{1}'\bar \omega_{ t} -1]
+L =\frac{1}{2} \bar \omega_t' \Sigma_{xR} \bar \omega_t + \lambda [\bar \omega_t' \mathbb{E}_t[  xR  ] - \mu]+ \gamma [ \mathbb{1}'\bar \omega_{ t} -1]
 $$
 FOC is 
 $$
-\frac{\partial L}{\partial \omega_t'} = \Sigma_{xR} \bar \omega_t + \lambda \mathbb{E}_t[  xR  ] + \gamma  \mathbb{1},
+\frac{\partial L}{\partial \bar \omega_t'} = \Sigma_{xR} \bar \omega_t + \lambda \mathbb{E}_t[  xR  ] + \gamma  \mathbb{1} = 0,
 $$
 where 
 $$
@@ -106,7 +106,7 @@ $$
 $$
 The complementary slackness condition is 
 $$
-\lambda, \gamma \geq 0,  ~~\mathbb{1}'\bar \omega_{ t} -1 =0,  ~~\lambda [\omega_t' \mathbb{E}_t[  xR  ] - \mu] =0, ~~\omega_t' \mathbb{E}_t[  xR  ] - \mu \geq 0.
+\lambda, \gamma \geq 0,  ~~\mathbb{1}'\bar \omega_{ t} -1 =0,  ~~\lambda [\bar \omega_t' \mathbb{E}_t[  xR  ] - \mu] =0, ~~\bar \omega_t' \mathbb{E}_t[  xR  ] - \mu \geq 0.
 $$
 
 As two conditions will eventually bind, on the left hand side of $\bar \omega_t^*$, let's multiply $\mathbb{E}_t[  xR  ]'$ and $\mathbb{1}'$ we can get
@@ -142,7 +142,7 @@ $$
 $$
 The variance of maximum sharpe ratio portfolio is
 $$
-\mathbb{Var}_t[  xR_{max}  ] = \frac{ \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ]}{\mathbb{1}' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ] }'   \Sigma_{xR} \frac{ \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ]}{\mathbb{1}' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ] } =  \frac{\mathbb{E}_t[  xR  ] \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ]}{(\mathbb{1}' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ] )^2}
+\mathbb{Var}_t[  xR_{max}  ] = \frac{ \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ]}{\mathbb{1}' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ] }'   \Sigma_{xR} \frac{ \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ]}{\mathbb{1}' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ] } =  \frac{\mathbb{E}_t[  xR  ]' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ]}{(\mathbb{1}' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ] )^2}
 $$
 
 For the investor, the portfolio weight is 
@@ -150,7 +150,7 @@ For the investor, the portfolio weight is
 $$
 \begin{aligned}
 \bar \omega_{\gamma,t} & = \frac {\mathbb{Var}_t[  xR_{max}  ]}{\mathbb{E}_t[  xR_{max}  ]}  \Sigma_{xR }^{-1}\mathbb{E}_t[  xR   ] \\
-& =  \frac{\mathbb{E}_t[  xR  ] \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ]}{(\mathbb{1}' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ] )^2}  \frac {\mathbb{1}' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ] }{\mathbb{E}_t[  xR  ]' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ]}  \Sigma_{xR }^{-1}\mathbb{E}_t[  xR   ] =  \bar \omega_t^*.
+& =  \frac{\mathbb{E}_t[  xR  ]' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ]}{(\mathbb{1}' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ] )^2}  \frac {\mathbb{1}' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ] }{\mathbb{E}_t[  xR  ]' \Sigma_{xR}^{-1} \mathbb{E}_t[  xR  ]}  \Sigma_{xR }^{-1}\mathbb{E}_t[  xR   ] =  \bar \omega_t^*.
 \end{aligned}
 $$
 
@@ -162,7 +162,7 @@ xR_{t+1} = [xR_{m,t+1},xR_{1,t+1}^H,...,xR_{J,t+1}^H]'
 $$
 The covariance matrix of this excess return vector is 
 $$
-\Sigma_{xR} =  diag~\{ \sigma^2_{m,t},\sigma^2_{\epsilon,1,y},...,\sigma^2_{\epsilon,J,y}     \},
+\Sigma_{xR} =  diag~\{ \sigma^2_{m,t},\sigma^2_{\epsilon,1,t},...,\sigma^2_{\epsilon,J,t}     \},
 $$
 and the expected return is 
 $$
@@ -172,15 +172,15 @@ $$
 The maximum sharpe ratio portfolio weight is thus
 $$
 \bar \omega_{max,t}  =\frac{\Sigma_{xR,t}^{-1}\mathbb{E}_t[  xR  ]}{\mathbb{1}' \Sigma_{xR,t}^{-1}\mathbb{E}_t[  xR  ]}
-=\frac{[\frac{\mu_{m,t}}{\sigma^2_{m,t}}, \frac{\alpha_{1,t}}{\sigma^2_{\epsilon,1,y}},..., \frac{\alpha_{J,t} }{\sigma^2_{\epsilon,J,y}}]' }{\frac{\mu_{m,t}}{\sigma^2_{m,t}}+ \frac{\alpha_{1,t}}{\sigma^2_{\epsilon,1,y}}+...+ \frac{\alpha_{J,t} }{\sigma^2_{\epsilon,J,y}}}
+=\frac{[\frac{\mu_{m,t}}{\sigma^2_{m,t}}, \frac{\alpha_{1,t}}{\sigma^2_{\epsilon,1,t}},..., \frac{\alpha_{J,t} }{\sigma^2_{\epsilon,J,t}}]' }{\frac{\mu_{m,t}}{\sigma^2_{m,t}}+ \frac{\alpha_{1,t}}{\sigma^2_{\epsilon,1,t}}+...+ \frac{\alpha_{J,t} }{\sigma^2_{\epsilon,J,t}}}
 $$
 Thus, 
 $$
-\bar \omega_{m,t} = \frac{    \mu_{m,t} / \sigma^2_{m,t} }{\mu_{m,t} / \sigma^2_{m,t}  + \sum_j^J  \alpha_{j,t} / \sigma^2_{\epsilon,j,y}   }
+\omega_{m,t} = \frac{    \mu_{m,t} / \sigma^2_{m,t} }{\mu_{m,t} / \sigma^2_{m,t}  + \sum_{k=1}^J  \alpha_{k,t} / \sigma^2_{\epsilon,k,t}   }
 $$
 and 
 $$
-\bar \omega_{j,t} = \frac{   \alpha_{j,t} / \sigma^2_{\epsilon,j,y} }{\mu_{m,t} / \sigma^2_{m,t}  + \sum_j^J  \alpha_{j,t} / \sigma^2_{\epsilon,j,y}   }
+\omega_{j,t} = \frac{   \alpha_{j,t} / \sigma^2_{\epsilon,j,t} }{\mu_{m,t} / \sigma^2_{m,t}  + \sum_{k=1}^J  \alpha_{k,t} / \sigma^2_{\epsilon,k,t}   }
 $$
 
 <!-- The expected return for maximum sharpe ratio portfolio is 
@@ -203,27 +203,27 @@ $$
 
 From equation 1.12, we have 
 $$
-\pi_{H,t} = \frac{\alpha_H/ \sigma_{\epsilon,t}^2}{\mu_{m,t}/\sigma^2_{m,t} + \alpha_H/ \sigma_{\epsilon,t}^2}, ~~1- \pi_{H,t} = \frac{\mu_{m,t}/\sigma^2_{m,t}}{\mu_{m,t}/\sigma^2_{m,t} + \alpha_H/ \sigma_{\epsilon,t}^2}, 
+\pi_{H,t} = \frac{\alpha_{H,t}/ \sigma_{\epsilon,t}^2}{\mu_{m,t}/\sigma^2_{m,t} + \alpha_{H,t}/ \sigma_{\epsilon,t}^2}, ~~1- \pi_{H,t} = \frac{\mu_{m,t}/\sigma^2_{m,t}}{\mu_{m,t}/\sigma^2_{m,t} + \alpha_{H,t}/ \sigma_{\epsilon,t}^2}, 
 $$
 
 Then, the sharpe ratio square for the single hedge portfolio is 
 $$
 \begin{aligned}
 \mathbb{SR}[ xR_{max}]^2 &=  \frac{[(1-\pi_{H,t} )\mu_{m,t} + \pi_{H,t} \alpha_{H,t}]^2}{(1-\pi_{H,t} )^2 \sigma_{m,t}^2 + \pi_{H,t}^2 \sigma^2_{\epsilon,t} } \\
- &=  \frac{[\mu_{m,t}^2/\sigma^2_{m,t} + \alpha_H^2/ \sigma_{\epsilon,t}^2]^2 }{\mu_{m,t}^2/\sigma^2_{m,t} + \alpha_H^2/ \sigma_{\epsilon,t}^2}
-\end{aligned} = \mu_{m,t}^2/\sigma^2_{m,t} + \alpha_H^2/ \sigma_{\epsilon,t}^2
+ &=  \frac{[\mu_{m,t}^2/\sigma^2_{m,t} + \alpha_{H,t}^2/ \sigma_{\epsilon,t}^2]^2 }{\mu_{m,t}^2/\sigma^2_{m,t} + \alpha_{H,t}^2/ \sigma_{\epsilon,t}^2}
+\end{aligned} = \mu_{m,t}^2/\sigma^2_{m,t} + \alpha_{H,t}^2/ \sigma_{\epsilon,t}^2
 $$
 
 The difference between two sharpe ratio is 
 $$ 
-\mathbb{SR}[ xR_{max}]^2-\mathbb{SR}[ xR_m]^2  =\alpha_H^2/ \sigma_{\epsilon,t}^2.
+\mathbb{SR}[ xR_{max}]^2-\mathbb{SR}[ xR_m]^2  =\alpha_{H,t}^2/ \sigma_{\epsilon,t}^2.
 $$
 and thus
 $$ 
-\alpha_H/ \sigma_{\epsilon,t}=\sqrt{\mathbb{SR}[ xR_{max}]^2-\mathbb{SR}[ xR_m]^2   }.
+\alpha_{H,t}/ \sigma_{\epsilon,t}=\sqrt{\mathbb{SR}[ xR_{max}]^2-\mathbb{SR}[ xR_m]^2   }.
 $$
 
-Reduced-form multifactor models are looking for high $\alpha_H/ \sigma_{\epsilon,t}$, which is equivalent to maximize the sharpe ratio of factors. And we know that the maximum sharpe ratio portfolios is SDF which prices all assets, so multifactor models are constructing a SDF that with higher sharpe ratio to price all assets. 
+Reduced-form multifactor models are looking for high $\alpha_{H,t}/ \sigma_{\epsilon,t}$, which is equivalent to maximize the sharpe ratio of factors. And we know that the maximum sharpe ratio portfolios is SDF which prices all assets, so multifactor models are constructing a SDF that with higher sharpe ratio to price all assets. 
 
 
 
@@ -348,7 +348,7 @@ $$
 (2)
 $$
 \begin{aligned}
-\mathbb{E}_t[ m + r_o ] + \frac{1}{2} \mathbb{Var}_t( m + r_j ) = ~& \mathbb{E}_t[ m ] + \mathbb{E}_t[ r_o ] + \frac{1}{2} \mathbb{Var}_t( m ) + \frac{1}{2} \mathbb{Var}_t( r_j ) \\
+\mathbb{E}_t[ m + r_o ] + \frac{1}{2} \mathbb{Var}_t( m + r_o ) = ~& \mathbb{E}_t[ m ] + \mathbb{E}_t[ r_o ] + \frac{1}{2} \mathbb{Var}_t( m ) + \frac{1}{2} \mathbb{Var}_t( r_o ) \\
 & + \mathbb{Cov}_t( -\gamma \cdot r_w, r_o ) + \mathbb{Cov}_t( -(\gamma-1) vw, r_o )
 \end{aligned}
 $$
@@ -374,7 +374,7 @@ Combine equation 2.5 with wealth portfolio approximation:
 
 $$
 \begin{aligned}
-r_{w,t+1} = ~& r_{o,t+1} + \bar \omega_{w,t}' xr_{t+1} + 0.5 \bar \omega_{w,t}' \text{diag}( \Sigma_{xr,t} ) \\
+r_{w,t+1} \approx ~& r_{o,t+1} + \bar \omega_{w,t}' xr_{t+1} + 0.5 \bar \omega_{w,t}' \text{diag}( \Sigma_{xr,t} ) \\
 & - \frac{1}{2} \bar \omega_{w,t}' \cdot \Sigma_{xr,t} \cdot \bar \omega_{w,t}
 \end{aligned}
 $$
@@ -439,7 +439,7 @@ $$
 
 $$
 \begin{aligned}
-\bar \omega_{w,t} = ~& \frac{1}{\gamma} \cdot \Sigma_{xr,t}^{-1} \left[ \mathbb{E}_t[ xr ] + \frac{1}{2} \text{diag}( \Sigma_{xr,t} ) + (1-\gamma) \mathbb{Cov}_t( xr, r_o ) \right] \\
+\bar \omega_{w,t} \approx ~& \frac{1}{\gamma} \cdot \Sigma_{xr,t}^{-1} \left[ \mathbb{E}_t[ xr ] + \frac{1}{2} \text{diag}( \Sigma_{xr,t} ) + (1-\gamma) \mathbb{Cov}_t( xr, r_o ) \right] \\
 & + \frac{1}{\gamma} (1-\gamma) \Sigma_{xr,t}^{-1} \cdot \mathbb{Cov}_t( vw, xr )
 \end{aligned}
 $$
@@ -488,9 +488,9 @@ $$
 \mathbb{Var}_t( vw + r_w ) = \mathbb{Var}_t( \log V_{t+1} ) = \mathbb{Var}_t( v ).
 $$
 
-$N_E$ reflects investment opportunities, because when price goes down, the future expected return and $N_E$ goes up. For less risk averse investor with $\gamma<1$, the decrease in log value-wealth ratio is a good thing as the demand for investing in value-wealth portfolio increases. This is reflecting the quote from Buffet "Greedy when others are fearful" :). 
+$N_E$ reflects investment opportunities, because when price goes down, the future expected return and $N_E$ goes up. For less risk averse investor with $\gamma<1$, the decrease in log value-wealth ratio is a good thing as the demand for investing in value-wealth portfolio increases. This is reflecting the quote from Buffett "Greedy when others are fearful" :). 
 
- $N_v$ reflect the volatility change of future value function, which reflect future aggregate value risk. This can be reviewed as a market rusk factor.
+ $N_V$ reflect the volatility change of future value function, which reflect future aggregate value risk. This can be reviewed as a market risk factor.
 
 ###
 
@@ -566,7 +566,7 @@ $$
 (2) For risky asset, $1 = \mathbb{E}_t [ e^{m_{t+1}} \cdot R_{e,t+1} ]$ implies that
 $$
 \begin{aligned}
-& \mathbb{E}_t [ m_{t+1} + r_{e,t} ] + \frac{1}{2} \mathbb{Var}_t ( m_{t+1} + r_{e,t} ) \\
+& \mathbb{E}_t [ m_{t+1} + r_{e,t+1} ] + \frac{1}{2} \mathbb{Var}_t ( m_{t+1} + r_{e,t+1} ) \\
 & = \log \delta - \gamma ~ \mathbb{E}_t [ \Delta c ] + \mathbb{E}_t [ r_e ] \\
 & ~~~~ + \frac{1}{2} \gamma^2 \cdot \mathbb{Var}_t [ \Delta c ] + \frac{1}{2} \mathbb{Var}_t ( r_e ) + \mathbb{Cov}_t ( - \gamma \cdot \Delta c, xr_e ) = 0
 \end{aligned}
@@ -599,7 +599,7 @@ In this canonical CCAPM, the equity premium volatility is bounded by the $\gamma
 
 ###
 
-Both $DR_f$ and $DR_e$ are greater than zero when $\gamma>0$ and $0<\ell <1$. Higher disaster size $\ell$ and higher disaster probability $\pi$ will enduce higher $DR_f$ and $DR_e$. 
+Both $DR_f$ and $DR_e$ are greater than zero when $\gamma>0$ and $0<\ell <1$. Higher disaster size $\ell$ and higher disaster probability $\pi$ will induce higher $DR_f$ and $DR_e$. 
 Higher  $DR_f $ will drive down the risk free rate, as  people are panic about future disaster so they try to save to hedge the disaster, holding more safe assets, drive up price of safe asset and drive down risk free rate. 
 At the same time, people would less prefer risky asset, thus increases the risk premium of risky asset. 
 
@@ -740,7 +740,7 @@ $$
 $$
 
 $$
-\mathbb{E}_t [ \exp \{ m_t \} \cdot xR_{t+1} ] = 0
+\mathbb{E}_t [ \exp \{ m_{t+1} \} \cdot xR_{t+1} ] = 0
 $$
 
 The Epstein-Zin introduces $(\gamma - \frac{1}{\psi}) \mathbb{Cov}_t(vc, xr_e)$ to the risk premium. The changes in the expectation of consumption growth $N_{\Delta c,t}$ is counter-cyclical, which means it has positive covariance with risk premium, thus increase the risk premium.
@@ -774,7 +774,7 @@ $$
 
 Combine FOC and Envelope theorem, we have $\frac{\partial V_t}{\partial W_t} = C_t^{-\gamma} \cdot S_t^{-\gamma}$, and
 $$
-C_t^{-\gamma} \cdot S_t^{-\gamma} = \mathbb{E}_t [ \delta \cdot C_{t+1}^{-\gamma} \cdot S_t^{-\gamma} \cdot R_{w,t+1} ]
+C_t^{-\gamma} \cdot S_t^{-\gamma} = \mathbb{E}_t [ \delta \cdot C_{t+1}^{-\gamma} \cdot S_{t+1}^{-\gamma} \cdot R_{w,t+1} ]
 $$
 
 $$

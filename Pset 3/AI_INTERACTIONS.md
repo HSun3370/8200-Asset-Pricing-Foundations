@@ -409,3 +409,119 @@ This log is independent of `Pset 1/AI_INTERACTIONS.md` and `Pset 2/AI_INTERACTIO
 - **Type(s) of assistance:** formatting/translation (spelling, heading); other (declined request to correct mathematics and economic reasoning; PDF rebuild).
 - **Grouped minor follow-ups:** none.
 - **Git commit after interaction:** recorded in the Git log as the commit that adds this entry (message prefix `TP: after Pset 3 whole problem set - typo`).
+
+### Entry 10 — 2026-12-04 — Pset 3, whole problem set (re-check after the student's edits; fix notation typos)
+
+- **Problem-set item:** Pset 3, all questions. The re-check concentrates on what the student changed after commit `640268c`: 1(d), 2(b), 2(c), 2(d), 2(e) and 3(c).
+- **Student's substantive prompt:** "/tp check my answer again. can you fix the typo in notations?"
+- **Purpose:**
+  - Check the student's revised answers again.
+  - Fix notation typos in `Pset 3/answers.md`.
+- **Git commit before interaction:** `6c4f372`. It records the student's own edits to `Pset 3/answers.md` made since `640268c`: 17 lines added and 6 removed, covering 1(d), 2(b), 2(c), 2(d), 2(e) and 3(c).
+- **Change of scope relative to Entry 9 (Entry 9 is left unchanged):**
+  - Entry 9 declined to change notation inside derivations.
+  - In this interaction the student asked explicitly for the notation typos to be fixed.
+  - AI fixed a notation item only if both conditions held:
+    1. The intended symbol was already shown by the student's own adjacent lines or definitions, or by the problem set's notation for the equation the answer quotes.
+    2. The fix changed no sign, term, step or result.
+  - AI treated these fixes as formatting assistance after the derivation was written (`AI_POLICY.md` §1(a)).
+  - Every notation item that would change mathematical content was left for the student. These are listed below.
+- **Assistance provided:**
+  - *Re-check.*
+    - Read the whole of `answers.md` and the `git diff 640268c 6c4f372`.
+    - Re-extracted the text of `Problem Set 3.pdf`. The earlier copy in the scratchpad had been removed by temporary-file cleanup.
+    - Checked each changed passage against the question, and reported the findings below to the student without correcting them.
+  - *Notation fixes in `Pset 3/answers.md`:* 27 lines changed. Every change is listed under "Files directly modified".
+  - *Spelling fixes* in the text the student added since `640268c`: "rusk" → "risk", "enduce" → "induce", "Buffet" → "Buffett".
+  - *PDF:*
+    - Rebuilt `HW3-answers.pdf` with the same tools as Entries 7 and 9: Node.js v22.23.5 and `mystmd` 1.14.0 in the session scratchpad.
+    - The PDF now has 17 pages instead of 16, because of the student's added text.
+    - Build warnings were the same five "Unhandled Typst conversion for node of html" warnings as before, which come from the hidden comments.
+    - The extracted text shows the fixes and no raw LaTeX.
+- **Files inspected:**
+  - `Pset 3/answers.md`
+  - `Pset 3/Problem Set 3.pdf` (extracted text)
+  - `Pset 3/AI_INTERACTIONS.md` (Entries 6–9)
+  - `Pset 3/output/q2e_table.md`
+  - the rebuilt `HW3-answers.pdf` (extracted text)
+- **Files directly modified by AI:**
+  - `Pset 3/answers.md`, notation, by question:
+    - **1(a):**
+      - Σ_{R_o} → Σ_{R_o,t}, which matches the student's definition on the next line.
+      - "R_{o,t+1} = R_{f,t+1}" → "R_{o,t+1} = R_{f,t}", the problem's notation. The reason Cov_t(R_o, xR) = 0 is still not written (Entry 8, Q1-1).
+    - **1(c), second method:**
+      - ω_t → ω̄_t in four places: the constraint, the Lagrangian, and twice in the slackness conditions.
+      - The extra transpose in "1 = 𝟙′ω̄_t′" is removed.
+      - ∂L/∂ω_t′ → ∂L/∂ω̄_t′, and "= 0" is added to the line the student labels "FOC".
+      - E_t[xR]Σ⁻¹E_t[xR] → E_t[xR]′Σ⁻¹E_t[xR] in two places (the Var_t[xR_max] line and the investor-weight line). The student's E_t[xR_max] line already has the transpose.
+    - **1(d):**
+      - σ²_{ε,·,y} → σ²_{ε,·,t} everywhere: the Σ_xR line, the ϖ_max line, and Equation 1.13.
+      - ω̄_{m,t}, ω̄_{j,t} → ω_{m,t}, ω_{j,t}. Equation 1.13 uses ω, and ϖ is the market-cap weight in 1(b).
+      - The summation Σ_j^J α_{j,t}/σ²_{ε,j,·} → Σ_{k=1}^J α_{k,t}/σ²_{ε,k,t}, the problem's index. This removes the clash with the free index j.
+      - α_H → α_{H,t} in seven places, matching the student's own SR² lines and the problem.
+      - σ_{ε,t} is not changed, because the problem itself defines Var_t[xR^H] = σ²_{ε,t}.
+    - **2(a), step (2):** Var_t(m + r_j) → Var_t(m + r_o), and ½Var_t(r_j) → ½Var_t(r_o). The student's "⇒" line already has Var_t(r_j) − Var_t(r_o) (Entry 2, item 3).
+    - **2(b):** "=" → "≈" in the wealth-return approximation (Equation 2.6) and in the final ϖ_w line (Equation 2.7). The student calls it an approximation, and the problem has "≈" (Entry 2, item 5).
+    - **2(d):** N_v → N_V, the problem's notation. The student's 2(e) line already uses N_V.
+    - **3(b):** r_{e,t} → r_{e,t+1} (twice). The line above has R_{e,t+1} (Entry 7, B1).
+    - **3(d):** exp{m_t} → exp{m_{t+1}}. The student's m_{t+1} line and Equation 3.14 have t+1 (Entry 6, D4).
+    - **3(e):** S_t^{−γ} → S_{t+1}^{−γ} inside E_t[·]. The student's next line has S_{t+1}/S_t (Entry 6, E1).
+  - `Pset 3/answers.md`, spelling: the three corrections listed above.
+  - `HW3-answers.pdf`: rebuilt.
+  - `Pset 3/AI_INTERACTIONS.md`: this entry.
+- **Notation items deliberately NOT changed (each would change mathematical content; left to the student):**
+  - 1(c): the signs in ω̄* = λΣ⁻¹E_t[xR] + γΣ⁻¹𝟙 (Entry 8, Q1-3), and "λ, γ ≥ 0".
+  - 1(c): "Lagrangian for this maximization problem", and the multiplier named γ.
+  - 2(a): exp{xr − r_w}, and the constant in the SDF line (Entry 8, Q2-2).
+  - 2(e): the sign of the N_V term (see R2e-1 below).
+  - 3(a): C_t^{1−γ} in the envelope line (Entry 7, A1).
+  - 3(e): Δc̃ in the first m_{t+1} line (Entry 6, E2), and γ_t not defined (E3).
+  - 1(b): "SPF" (intended word not known).
+  - 2(d): "reviewed as" (wording).
+- **Re-check of the student's changes since `640268c` (critique only; AI did not correct any of these):**
+  - *Resolved by the student:*
+    - 1(d): the numerator of ω_{j,t} now matches Equation 1.13 (Entry 4(a)).
+    - 3(c): DR_f > 0 and DR_e > 0 are now stated with the right signs (Entry 7, C1). The claims that both rise in π and ℓ are correct for γ > 0 and 0 < ℓ < 1.
+    - 2(b): the γ > 1 part now has an answer (Entry 8, missing parts).
+    - 2(c): "adjusting the expected return through prices" was removed (Entry 8, R2c).
+  - R2b-2. 2(b), the new γ > 1 paragraph:
+    - The direction (less demand for assets whose returns covary positively with vw) agrees with the sign of (1−γ)/γ in Equation 2.7.
+    - The paragraph does not say why: what vw measures, and why an asset that pays off when vw is high is undesirable for γ > 1.
+    - The demand for asset j depends on the j-th element of Σ⁻¹Cov_t[vw, xr], not only on asset j's own covariance, unless Σ is diagonal. This is not stated.
+    - The second sentence (prices fall and expected returns rise in equilibrium) is a statement about equilibrium pricing (2(c), Equation 2.8). 2(b) asks about this investor's allocation, taking returns as given. That is the distinction 2(c) asks about.
+  - R2c-2. 2(c), revised:
+    - The answer still does not say what R_w is in each equation, which is what the hint points to.
+    - It does not say that in Equation 2.8 the weights are fixed at ϖ_m.
+    - It does not discuss the analogous difference between Equation 2.4 and the SDF implied by 2.8.
+  - R2d-2. 2(d), revised:
+    - Deleting the sentence on Cov_t(r_w, xr_j) means part (i) of the question (the market risk factor) is no longer addressed.
+    - Equation 2.11 is still not substituted into Equation 2.8.
+    - The new γ < 1 sentences conflict with the previous one. By Equation 2.11, a price fall that raises expected future returns raises N_E and therefore ṽw. The next sentence then calls a *decrease* in vw good, and ties it to buying after prices fall (the Buffett quote).
+    - The question, and 2(e), concern γ > 1.
+    - "Demand for investing in value-wealth portfolio" is not defined.
+    - Calling N_V "a market risk factor" conflicts with the classification the question asks for. N_V enters Equation 2.8 through Cov_t[vw, xr_j], with N_E, and not through Cov_t[r_w, xr_j].
+    - Still missing (Entry 8): the derivation from Equation 2.9 with E_t[e^m R_w] = 1, and the forward iteration to Equation 2.11.
+  - R2e-1. 2(e), new SDF line:
+    - Equation 2.11 has ṽw = N_E − ((γ−1)/2)·N_V. Substituting it into −(γ−1)·vw_{t+1} gives the opposite sign on the N_V term from the "−0.5(γ−1)²N_{V,t+1}" written.
+    - With the sign as written, the mapping to M = a − b_V·r_V would make b_V = +0.5(γ−1)² > 0. That contradicts the next sentence ("b_V should also be less than zero") and the estimate (−4.48, t = −3.37).
+    - The line does not say that E_t[vw_{t+1}] is absorbed into a_t.
+  - R2e-2. 2(e), explanation:
+    - b_m is not discussed.
+    - No estimates or t-statistics are cited.
+    - The answer does not explain why the returns r_m, r_E and r_V can stand in for r_w, N_E and N_V, or how market clearing (2(c)) makes r_w the market return. This is the "justify this SDF based on (2c) to (2d)" part.
+    - The link between the linear M_t and the exponential e^{m} is not stated.
+  - R3c-2. 3(c), rewritten:
+    - The DR_e sentence ("people would less prefer risky asset") does not use what DR_e measures: equity loses ℓ in the disaster state, which is when marginal utility jumps by (1−ℓ)^{−γ}.
+    - "Save to hedge" leaves out that in the endowment economy of (3a) aggregate saving cannot change, so the rate falls until the investor no longer wants to save more.
+    - The comparison with the canonical CCAPM is only implicit.
+  - *Still in the file:* all other items reported in Entries 2, 4, 6, 7 and 8, except those marked resolved above or fixed by the notation changes in this entry.
+- **Errors / omissions / ambiguities identified:**
+  - R2b-2, R2c-2, R2d-2, R2e-1, R2e-2 and R3c-2 above.
+  - "SPF" in 1(b) is still unclear.
+- **Substantive math / economic / econometric suggestions made:**
+  - None. The findings state what is wrong or missing and why, without a corrected step or a rewritten argument.
+  - R2e-1 states which sign the substitution of Equation 2.11 produces, to explain the inconsistency.
+  - The notation and spelling changes are formatting, under the conditions stated above.
+- **Type(s) of assistance:** math review; economic-reasoning review; formatting/translation (notation and spelling fixes); other (PDF rebuild).
+- **Grouped minor follow-ups:** none.
+- **Git commit after interaction:** recorded in the Git log as the commit that adds this entry (message prefix `TP: after Pset 3 whole problem set - re-check`).
